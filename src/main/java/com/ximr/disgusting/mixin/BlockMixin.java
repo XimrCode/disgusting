@@ -1,6 +1,6 @@
 package com.ximr.disgusting.mixin;
 
-import com.ximr.disgusting.NewBlockInterface;
+import com.ximr.disgusting.utils.NewBlockInterface;
 import net.minecraft.world.level.block.Block;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
