@@ -12,8 +12,6 @@ import java.util.Set;
 @Mixin(Block.class)
 public abstract class BlockMixin implements NewBlockInterface {
     @Unique
-    private boolean disgusting$isCockroachIn = false;
-    @Unique
     private Set<Long> disgusting$infestedBlockPos =new HashSet<>();
 
     @Override
