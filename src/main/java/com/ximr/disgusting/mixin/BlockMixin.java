@@ -1,14 +1,12 @@
 package com.ximr.disgusting.mixin;
 
-import com.ximr.disgusting.Disgusting;
-import net.minecraft.world.level.ClipContext;
+import com.ximr.disgusting.NewBlockInterface;
 import net.minecraft.world.level.block.Block;
-import net.minecraftforge.fml.common.Mod;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 @Mixin(Block.class)
-public abstract class BlockMixin implements NewBlockInterface{
+public abstract class BlockMixin implements NewBlockInterface {
     @Unique
     private boolean disgusting$isCockroachIn = false;
     @Override
