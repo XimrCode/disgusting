@@ -18,6 +18,7 @@ public abstract class BlockMixin implements NewBlockInterface {
     }
     @Override
     public void disgusting$insertCockroach(){
+        System.out.println("cockroach was inserted!");
         disgusting$isCockroachIn=true;
     }
 }
