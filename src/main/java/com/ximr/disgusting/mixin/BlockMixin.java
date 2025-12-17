@@ -20,7 +20,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.HashSet;
+import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 
 @Mixin(Block.class)
 public abstract class BlockMixin implements NewBlockInterface {
@@ -33,19 +35,21 @@ public abstract class BlockMixin implements NewBlockInterface {
     }
     @Override
     public void disgusting$insertCockroach(BlockPos pos){
-        System.out.println("cockroach was inserted!");
+        System.out.println("CockroachModel was inserted!");
         disgusting$infestedBlockPos.add(pos.asLong());
     }
     @Inject(method = "playerDestroy", at=@At("TAIL"))
     public void playerDestroy(Level p_49827_, Player p_49828_, BlockPos p_49829_, BlockState p_49830_, BlockEntity p_49831_, ItemStack p_49832_, CallbackInfo ci){
         if(!p_49827_.isClientSide){
             if(remove(p_49829_)) {
-                //here's cockroach summon event code
+                int rand= ThreadLocalRandom.current().nextInt(1,4);
                 CockroachEntity cockroach = Disgusting.COCKROACH.get().create(p_49827_);
                 if(cockroach!=null) {
                     Vec3 vec = p_49829_.getCenter().add(0d,-0.5d,0d);
                     cockroach.moveTo(vec);
-                    p_49827_.addFreshEntity(cockroach);
+                    for(int i=0;i<rand;i++) {
+                        p_49827_.addFreshEntity(cockroach);
+                    }
                 }
             }
         }
