@@ -1,6 +1,5 @@
 package com.ximr.disgusting.renderer;
 
-import com.ximr.disgusting.Disgusting;
 import com.ximr.disgusting.entity.CockroachEntity;
 import net.minecraft.client.model.SilverfishModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -16,6 +15,6 @@ public class CockroachEntityRenderer extends MobRenderer<CockroachEntity, Silver
     }
     @Override
     public @NotNull ResourceLocation getTextureLocation(@NotNull CockroachEntity p_114482_) {
-        return ResourceLocation.fromNamespaceAndPath(Disgusting.MODID, "texture/entity/silverfish.png");
+        return ResourceLocation.fromNamespaceAndPath("minecraft", "texture/entity/silverfish.png");
     }
 }

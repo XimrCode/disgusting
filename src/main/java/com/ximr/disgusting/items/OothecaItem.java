@@ -31,9 +31,10 @@ public class OothecaItem extends Item {
                     if(!((NewBlockInterface) block).disgusting$isCockroachIn(pos)){
                         ((NewBlockInterface) block).disgusting$insertCockroach(pos);
                     }
+                    return InteractionResult.SUCCESS;
                 }
             }
         }
-        return InteractionResult.SUCCESS;
+        return InteractionResult.FAIL;
     }
 }
