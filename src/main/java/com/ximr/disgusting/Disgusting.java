@@ -33,7 +33,7 @@ public class Disgusting {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPE = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES,MODID);
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
-    public static final RegistryObject<Item> COCKROACH_SUMMON_ITEM = ITEMS.register("cockroach",()-> new ForgeSpawnEggItem(Disgusting.COCKROACH,0x381917,0x592420,new Item.Properties()));
+    public static final RegistryObject<Item> COCKROACH_SUMMON_ITEM = ITEMS.register("cockroach_spawn_egg",()-> new ForgeSpawnEggItem(Disgusting.COCKROACH,0x381917,0x592420,new Item.Properties()));
     public static final RegistryObject<EntityType<CockroachEntity>> COCKROACH = ENTITY_TYPE.register("cockroach",()->EntityType.Builder.of(CockroachEntity::new, MobCategory.AMBIENT).sized(0.3f,0.3f).build("cockroach"));
     public static final RegistryObject<Item> OOTHECA_ITEM = ITEMS.register("ootheca", () -> new OothecaItem(new Item.Properties()));
 

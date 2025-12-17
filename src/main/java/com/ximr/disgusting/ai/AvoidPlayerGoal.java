@@ -46,6 +46,8 @@ public class AvoidPlayerGoal extends Goal {
         this.navigation.moveTo(nextPos.x,nextPos.y,nextPos.z,this.speed);
         return true;
     }
+
+    //needs reworked
     @Override
     public void tick() {
         if(this.player==null)return;
