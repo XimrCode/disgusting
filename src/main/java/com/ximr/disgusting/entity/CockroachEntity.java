@@ -2,16 +2,25 @@ package com.ximr.disgusting.entity;
 
 import com.ximr.disgusting.ai.AvoidPlayerGoal;
 import com.ximr.disgusting.ai.AvoidSyncGoal;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
+import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.NotNull;
 
 public class CockroachEntity extends PathfinderMob {
     public boolean escaping=false;
+    public static final EntityDataAccessor<Boolean> isClimbing= SynchedEntityData.defineId(CockroachEntity.class, EntityDataSerializers.BOOLEAN);
     public CockroachEntity(EntityType<? extends PathfinderMob> p_27557_, Level p_27558_) {
         super(p_27557_, p_27558_);
 
@@ -23,8 +32,49 @@ public class CockroachEntity extends PathfinderMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1,new AvoidPlayerGoal(this,1.5f,2.0d));
+        this.goalSelector.addGoal(1,new AvoidPlayerGoal(this,3f,2.0d));
         this.goalSelector.addGoal(2,new AvoidSyncGoal(this,6d,1.7d));
         this.goalSelector.addGoal(3,new RandomStrollGoal(this,0.6d));
     }
+
+    @Override
+    public void push(@NotNull Entity p_21294_) {}
+
+    @Override
+    protected void doPush(@NotNull Entity p_20971_) {}
+
+    //    disabled wall-climbing code
+//    @Override
+//    protected void defineSynchedData() {
+//        super.defineSynchedData();
+//        this.entityData.define(isClimbing,false);
+//    }
+//
+//    @Override
+//    public void tick() {
+//        super.tick();
+//        if(!this.level().isClientSide){
+//            this.climbing(this.horizontalCollision);
+//        }
+//        if(this.isClimbing()&&this.horizontalCollision){
+//            Vec3 motion=this.getDeltaMovement();
+//            this.setDeltaMovement(motion.x,0.4d,motion.y);
+//        }
+//    }
+//
+//    @Override
+//    protected @NotNull PathNavigation createNavigation(@NotNull Level p_21480_) {
+//        return new WallClimberNavigation(this,level());
+//    }
+//
+//    public boolean isClimbing(){
+//        return this.entityData.get(isClimbing);
+//    }
+//    public void climbing(boolean bool){
+//        this.entityData.set(isClimbing,bool);
+//    }
+//    @Override
+//    public boolean onClimbable() {
+//        return this.isClimbing();
+//    }
 }

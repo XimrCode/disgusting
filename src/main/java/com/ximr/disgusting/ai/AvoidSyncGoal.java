@@ -1,9 +1,7 @@
 package com.ximr.disgusting.ai;
 
-import com.ximr.disgusting.Disgusting;
 import com.ximr.disgusting.entity.CockroachEntity;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
@@ -46,7 +44,7 @@ public class AvoidSyncGoal extends Goal {
         }
         player= Minecraft.getInstance().player;
         assert this.player != null;
-        Vec3 nextPos= DefaultRandomPos.getPosAway(this.mob,16,5,this.player.position());
+        Vec3 nextPos= DefaultRandomPos.getPosAway(this.mob,16,3,this.player.position());
 
         if(nextPos==null){
             return false;
@@ -57,7 +55,7 @@ public class AvoidSyncGoal extends Goal {
     }
     @Override
     public boolean canContinueToUse(){
-        return !this.navigation.isDone();
+        return !this.navigation.isDone()&&this.player!=null;
     }
 
     @Override

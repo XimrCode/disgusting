@@ -22,7 +22,7 @@ public class AvoidPlayerGoal extends Goal {
         this.distance=distance;
         this.speed=speed;
         this.navigation=mob.getNavigation();
-        this.setFlags(EnumSet.of(Flag.MOVE));
+        this.setFlags(EnumSet.of(Flag.MOVE,Flag.LOOK));
     }
 
     @Override
@@ -34,17 +34,31 @@ public class AvoidPlayerGoal extends Goal {
                 this.distance,
                 true
         );
-        if(this.player==null){
-            return false;
-        }
-        Vec3 nextPos= DefaultRandomPos.getPosAway(this.mob,16,5,this.player.position());
+        if(this.player==null)return false;
+
+        Vec3 nextPos= DefaultRandomPos.getPosAway(this.mob,16,7,this.player.position());
 
         if(nextPos==null){
-            return this.mob.distanceToSqr(this.player) < this.distance*this.distance;
+            nextPos=DefaultRandomPos.getPos(this.mob,10,7);
+            if(nextPos==null)return false;
         }
 
         this.navigation.moveTo(nextPos.x,nextPos.y,nextPos.z,this.speed);
         return true;
+    }
+    @Override
+    public void tick() {
+        if(this.player==null)return;
+        this.mob.getLookControl().setLookAt(this.player,30f,30f);
+        if(this.mob.getDeltaMovement().lengthSqr()<0.001d){
+            Vec3 nextPos= DefaultRandomPos.getPosAway(this.mob,16,3,this.player.position());
+            if(nextPos==null){
+                nextPos=DefaultRandomPos.getPos(this.mob,10,3);
+                if(nextPos==null)return;
+            }
+            System.out.println("kkk");
+            this.navigation.moveTo(nextPos.x,nextPos.y,nextPos.z,this.speed);
+        }
     }
 
     @Override
@@ -55,7 +69,7 @@ public class AvoidPlayerGoal extends Goal {
 
     @Override
     public boolean canContinueToUse(){
-        return !this.navigation.isDone();
+        return !this.navigation.isDone()&&this.player!=null;
     }
 
     @Override
