@@ -5,6 +5,7 @@ import com.ximr.disgusting.ai.AvoidSyncGoal;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.PathfinderMob;
@@ -20,6 +21,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class CockroachEntity extends PathfinderMob {
     public boolean escaping=false;
+    public final AnimationState idleAnimationState=new AnimationState();
+    public final AnimationState walkingAnimationState=new AnimationState();
+
     public static final EntityDataAccessor<Boolean> isClimbing= SynchedEntityData.defineId(CockroachEntity.class, EntityDataSerializers.BOOLEAN);
     public CockroachEntity(EntityType<? extends PathfinderMob> p_27557_, Level p_27558_) {
         super(p_27557_, p_27558_);
@@ -42,6 +46,19 @@ public class CockroachEntity extends PathfinderMob {
 
     @Override
     protected void doPush(@NotNull Entity p_20971_) {}
+
+    @Override
+    public void tick() {
+        super.tick();
+        boolean isMoving=this.getDeltaMovement().horizontalDistanceSqr()>0.001d;
+        if(isMoving){
+            this.idleAnimationState.stop();
+            this.walkingAnimationState.startIfStopped(this.tickCount);
+        }else{
+            this.idleAnimationState.startIfStopped(this.tickCount);
+            this.walkingAnimationState.stop();
+        }
+    }
 
     //    disabled wall-climbing code
 //    @Override
