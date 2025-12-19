@@ -12,7 +12,7 @@ import org.jetbrains.annotations.NotNull;
 public class CockroachEntityRenderer extends MobRenderer<CockroachEntity, CockroachModel<CockroachEntity>> {
     public CockroachEntityRenderer(EntityRendererProvider.Context context){
         super(context, new CockroachModel<>(context.bakeLayer(CockroachModel.LAYER_LOCATION)),0.17f);
-        this.shadowRadius=0.0f;
+        this.shadowRadius=0.1f;
     }
     @Override
     public @NotNull ResourceLocation getTextureLocation(@NotNull CockroachEntity p_114482_) {
