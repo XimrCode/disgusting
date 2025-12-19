@@ -42,8 +42,18 @@ public class AvoidSyncGoal extends Goal {
         if(this.cockroach==null||!this.cockroach.escaping){
             return false;
         }
-        player= Minecraft.getInstance().player;
-        assert this.player != null;
+        this.player = this.mob.level().getNearestPlayer(
+                this.mob.getX(),
+                this.mob.getY(),
+                this.mob.getZ(),
+                10d,
+                true
+        );
+
+        if(this.player==null){
+            return false;
+        }
+
         Vec3 nextPos= DefaultRandomPos.getPosAway(this.mob,16,3,this.player.position());
 
         if(nextPos==null){
@@ -62,5 +72,8 @@ public class AvoidSyncGoal extends Goal {
     public void stop() {
         this.cockroach=null;
         this.player=null;
+        if(this.mob instanceof CockroachEntity cockroachMob){
+            cockroachMob.setGoalCooldown(60);
+        }
     }
 }

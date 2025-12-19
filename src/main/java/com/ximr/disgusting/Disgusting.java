@@ -1,7 +1,7 @@
 package com.ximr.disgusting;
 
 import com.ximr.disgusting.entity.CockroachEntity;
-import com.ximr.disgusting.items.OothecaItem;
+import com.ximr.disgusting.item.OothecaItem;
 import com.ximr.disgusting.model.CockroachModel;
 import com.ximr.disgusting.renderer.CockroachEntityRenderer;
 import net.minecraft.core.registries.Registries;
@@ -34,7 +34,7 @@ public class Disgusting {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
     public static final RegistryObject<Item> COCKROACH_SUMMON_ITEM = ITEMS.register("cockroach_spawn_egg",()-> new ForgeSpawnEggItem(Disgusting.COCKROACH,0x381917,0x592420,new Item.Properties()));
-    public static final RegistryObject<EntityType<CockroachEntity>> COCKROACH = ENTITY_TYPE.register("cockroach",()->EntityType.Builder.of(CockroachEntity::new, MobCategory.AMBIENT).sized(0.3f,0.3f).build("cockroach"));
+    public static final RegistryObject<EntityType<CockroachEntity>> COCKROACH = ENTITY_TYPE.register("cockroach",()->EntityType.Builder.of(CockroachEntity::new, MobCategory.AMBIENT).sized(0.2f,0.2f).build("cockroach"));
     public static final RegistryObject<Item> OOTHECA_ITEM = ITEMS.register("ootheca", () -> new OothecaItem(new Item.Properties()));
 
     public static final RegistryObject<CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder().withTabsBefore(CreativeModeTabs.COMBAT).icon(() -> OOTHECA_ITEM.get().getDefaultInstance()).displayItems((parameters, output) -> {
@@ -71,6 +71,7 @@ public class Disgusting {
     public static class ClientModEvents {
         @SubscribeEvent
         public static void onClientSetup(FMLClientSetupEvent event) {
+
         }
     }
     @SubscribeEvent
@@ -81,6 +82,7 @@ public class Disgusting {
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event){
         event.registerEntityRenderer(Disgusting.COCKROACH.get(), CockroachEntityRenderer::new);
     }
+    @SubscribeEvent
     public static void registerLayerDefinition(EntityRenderersEvent.RegisterLayerDefinitions event){
         event.registerLayerDefinition(CockroachModel.LAYER_LOCATION,CockroachModel::createBodyLayer);
     }

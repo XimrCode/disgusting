@@ -1,4 +1,4 @@
-package com.ximr.disgusting.items;
+package com.ximr.disgusting.item;
 
 import com.ximr.disgusting.utils.NewBlockInterface;
 import net.minecraft.core.BlockPos;

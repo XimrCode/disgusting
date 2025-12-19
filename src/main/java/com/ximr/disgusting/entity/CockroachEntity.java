@@ -2,12 +2,8 @@ package com.ximr.disgusting.entity;
 
 import com.ximr.disgusting.ai.AvoidPlayerGoal;
 import com.ximr.disgusting.ai.AvoidSyncGoal;
-import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.network.syncher.EntityDataSerializers;
-import net.minecraft.network.syncher.SynchedEntityData;
+import com.ximr.disgusting.ai.CockroachRandomStrollGoal;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageSources;
-import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.AnimationState;
 import net.minecraft.world.entity.Entity;
@@ -16,17 +12,17 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
-import net.minecraft.world.entity.ai.goal.RandomStrollGoal;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
-import net.minecraft.world.entity.ai.navigation.WallClimberNavigation;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class CockroachEntity extends PathfinderMob {
     public boolean escaping=false;
     public final AnimationState idleAnimationState=new AnimationState();
     public final AnimationState walkingAnimationState=new AnimationState();
+    public int goalCooldown=0;
 
     //public static final EntityDataAccessor<Boolean> isClimbing= SynchedEntityData.defineId(CockroachEntity.class, EntityDataSerializers.BOOLEAN);
 
@@ -44,7 +40,7 @@ public class CockroachEntity extends PathfinderMob {
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1,new AvoidPlayerGoal(this,3f,1.8d));
         this.goalSelector.addGoal(2,new AvoidSyncGoal(this,10d,1.6d));
-        this.goalSelector.addGoal(3,new RandomStrollGoal(this,0.8d));
+        this.goalSelector.addGoal(3,new CockroachRandomStrollGoal(this,0.8d));
     }
 
     @Override
@@ -64,7 +60,20 @@ public class CockroachEntity extends PathfinderMob {
             this.idleAnimationState.startIfStopped(this.tickCount);
             this.walkingAnimationState.stop();
         }
+        if(level().isClientSide) {
+            if (this.goalCooldown > 0) {
+                this.goalCooldown--;
+            }
+        }
     }
+
+    //unused
+//    public void jitterMovement(){
+//        double jitter=0.1d;
+//        double jitterX=jitter* ThreadLocalRandom.current().nextDouble(-1.9d,2);
+//        double jitterZ=jitter* ThreadLocalRandom.current().nextDouble(-1.9d,2);
+//        this.setDeltaMovement(jitterX,0,jitterZ);
+//    }
 
     @Override
     public boolean isInvulnerableTo(DamageSource p_20122_) {
@@ -81,6 +90,12 @@ public class CockroachEntity extends PathfinderMob {
             return true;
         }
         return super.isInvulnerableTo(p_20122_);
+    }
+    public void setGoalCooldown(int timer){
+        this.goalCooldown=timer;
+    }
+    public boolean checkGoalCooldown(){
+        return this.goalCooldown > 0;
     }
 
     //    disabled wall-climbing code

@@ -58,7 +58,6 @@ public class AvoidPlayerGoal extends Goal {
                 nextPos=DefaultRandomPos.getPos(this.mob,10,3);
                 if(nextPos==null)return;
             }
-            System.out.println("kkk");
             this.navigation.moveTo(nextPos.x,nextPos.y,nextPos.z,this.speed);
         }
     }
@@ -79,5 +78,6 @@ public class AvoidPlayerGoal extends Goal {
         this.player=null;
         this.navigation.stop();
         this.mob.escaping=false;
+        this.mob.setGoalCooldown(60);
     }
 }
