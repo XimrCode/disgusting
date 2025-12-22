@@ -32,4 +32,9 @@ public class CockroachInfestation implements ICockroachInfestation {
             cockroachNum--;
         }
     }
+
+    @Override
+    public int getMaxCockroachInfestation() {
+        return maxCockroachNum;
+    }
 }

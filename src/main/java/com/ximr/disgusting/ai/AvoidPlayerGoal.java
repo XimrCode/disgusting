@@ -27,6 +27,9 @@ public class AvoidPlayerGoal extends Goal {
 
     @Override
     public boolean canUse() {
+        if(this.mob.level().getRawBrightness(this.mob.getOnPos().above(), this.mob.level().getSkyDarken())<=4){
+            return false;
+        }
         this.player=this.mob.level().getNearestPlayer(
                 this.mob.getX(),
                 this.mob.getY(),

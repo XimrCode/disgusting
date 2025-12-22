@@ -59,7 +59,6 @@ public class Disgusting {
         bus.addListener(Disgusting::EntityAttributeEvent);
         bus.addListener(Disgusting::registerEntityRenderers);
         bus.addListener(Disgusting::registerLayerDefinition);
-        bus.addListener(Disgusting::attachCapabilities);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -93,7 +92,7 @@ public class Disgusting {
         event.registerLayerDefinition(CockroachModel.LAYER_LOCATION,CockroachModel::createBodyLayer);
     }
     @SubscribeEvent
-    public static void attachCapabilities(AttachCapabilitiesEvent<BlockEntity> event){
+    public void attachCapabilities(AttachCapabilitiesEvent<BlockEntity> event){
         if(event.getObject() instanceof BedBlockEntity){
             event.addCapability(ResourceLocation.fromNamespaceAndPath(MODID,"cockroach_infestation"),new CockroachInfestationProvider());
         }

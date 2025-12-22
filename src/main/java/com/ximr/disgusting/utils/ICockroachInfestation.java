@@ -7,4 +7,5 @@ public interface ICockroachInfestation {
     public void setCockroachInfestation(int n);
     public void addCockroachInfestation();
     public void reduceCockroachInfestation();
+    public int getMaxCockroachInfestation();
 }

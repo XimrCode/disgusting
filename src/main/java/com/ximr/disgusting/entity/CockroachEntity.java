@@ -1,9 +1,6 @@
 package com.ximr.disgusting.entity;
 
-import com.ximr.disgusting.ai.AvoidPlayerGoal;
-import com.ximr.disgusting.ai.AvoidSyncGoal;
-import com.ximr.disgusting.ai.AvoidTorchGoal;
-import com.ximr.disgusting.ai.CockroachRandomStrollGoal;
+import com.ximr.disgusting.ai.*;
 import com.ximr.disgusting.utils.GoalUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -47,6 +44,7 @@ public class CockroachEntity extends PathfinderMob {
         this.goalSelector.addGoal(1,new AvoidPlayerGoal(this,3f,1.8d));
         this.goalSelector.addGoal(2,new AvoidTorchGoal(this,5,1.6d));
         this.goalSelector.addGoal(3,new AvoidSyncGoal(this,10d,1.6d));
+        this.goalSelector.addGoal(3,new HideUnderBedGoal(this,this.level(),5,1.6d));
         this.goalSelector.addGoal(4,new CockroachRandomStrollGoal(this,0.8d));
     }
 
