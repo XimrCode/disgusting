@@ -55,14 +55,16 @@ public class CockroachEntity extends PathfinderMob {
     public void tick() {
         super.tick();
         boolean isMoving=this.getDeltaMovement().horizontalDistanceSqr()>0.001d;
-        if(isMoving){
-            this.idleAnimationState.stop();
-            this.walkingAnimationState.startIfStopped(this.tickCount);
-        }else{
-            this.idleAnimationState.startIfStopped(this.tickCount);
-            this.walkingAnimationState.stop();
-        }
         if(level().isClientSide) {
+            if (isMoving) {
+                this.idleAnimationState.stop();
+                this.walkingAnimationState.startIfStopped(this.tickCount);
+            } else {
+                this.idleAnimationState.startIfStopped(this.tickCount);
+                this.walkingAnimationState.stop();
+            }
+        }
+        if(!level().isClientSide) {
             if (this.goalCooldown > 0) {
                 this.goalCooldown--;
             }
