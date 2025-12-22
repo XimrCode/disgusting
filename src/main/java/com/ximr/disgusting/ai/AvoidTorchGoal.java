@@ -1,16 +1,13 @@
 package com.ximr.disgusting.ai;
 
+import com.ximr.disgusting.utils.GoalUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.Tag;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LightBlock;
-import net.minecraft.world.level.block.TorchBlock;
 import net.minecraft.world.phys.Vec3;
 
 public class AvoidTorchGoal extends Goal {
@@ -29,7 +26,7 @@ public class AvoidTorchGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        this.torch=findTorch(this.distance);
+        this.torch= GoalUtils.findBlock(this.mob,this.distance,Blocks.TORCH);
         if(this.torch==null){
             return false;
         }
@@ -39,17 +36,6 @@ public class AvoidTorchGoal extends Goal {
         }
         this.navigation.moveTo(nextPos.x,nextPos.y,nextPos.z,this.speed);
         return true;
-    }
-
-    public BlockPos findTorch(int radius){
-        BlockPos centerPos = this.mob.blockPosition();
-        Iterable<BlockPos> poss=BlockPos.betweenClosed(centerPos.offset(-radius,-radius,-radius), centerPos.offset(radius,radius,radius));
-        for(BlockPos pos : poss){
-            if(this.mob.level().getBlockState(pos).is(Blocks.TORCH)){
-                return pos.immutable();
-            }
-        }
-        return null;
     }
 
     @Override

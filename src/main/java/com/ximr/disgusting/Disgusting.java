@@ -3,15 +3,20 @@ package com.ximr.disgusting;
 import com.ximr.disgusting.entity.CockroachEntity;
 import com.ximr.disgusting.item.OothecaItem;
 import com.ximr.disgusting.model.CockroachModel;
+import com.ximr.disgusting.provider.CockroachInfestationProvider;
 import com.ximr.disgusting.renderer.CockroachEntityRenderer;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.*;
+import net.minecraft.world.level.block.entity.BedBlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
@@ -54,6 +59,7 @@ public class Disgusting {
         bus.addListener(Disgusting::EntityAttributeEvent);
         bus.addListener(Disgusting::registerEntityRenderers);
         bus.addListener(Disgusting::registerLayerDefinition);
+        bus.addListener(Disgusting::attachCapabilities);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -85,5 +91,11 @@ public class Disgusting {
     @SubscribeEvent
     public static void registerLayerDefinition(EntityRenderersEvent.RegisterLayerDefinitions event){
         event.registerLayerDefinition(CockroachModel.LAYER_LOCATION,CockroachModel::createBodyLayer);
+    }
+    @SubscribeEvent
+    public static void attachCapabilities(AttachCapabilitiesEvent<BlockEntity> event){
+        if(event.getObject() instanceof BedBlockEntity){
+            event.addCapability(ResourceLocation.fromNamespaceAndPath(MODID,"cockroach_infestation"),new CockroachInfestationProvider());
+        }
     }
 }

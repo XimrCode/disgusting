@@ -4,6 +4,9 @@ import com.ximr.disgusting.ai.AvoidPlayerGoal;
 import com.ximr.disgusting.ai.AvoidSyncGoal;
 import com.ximr.disgusting.ai.AvoidTorchGoal;
 import com.ximr.disgusting.ai.CockroachRandomStrollGoal;
+import com.ximr.disgusting.utils.GoalUtils;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.AnimationState;
@@ -14,6 +17,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Random;
@@ -24,6 +28,7 @@ public class CockroachEntity extends PathfinderMob {
     public final AnimationState idleAnimationState=new AnimationState();
     public final AnimationState walkingAnimationState=new AnimationState();
     public int goalCooldown=0;
+    private BlockPos bedPos;
 
     //public static final EntityDataAccessor<Boolean> isClimbing= SynchedEntityData.defineId(CockroachEntity.class, EntityDataSerializers.BOOLEAN);
 
