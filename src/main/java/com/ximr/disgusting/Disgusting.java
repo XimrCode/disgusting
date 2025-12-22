@@ -37,7 +37,7 @@ public class Disgusting {
     public static final RegistryObject<EntityType<CockroachEntity>> COCKROACH = ENTITY_TYPE.register("cockroach",()->EntityType.Builder.of(CockroachEntity::new, MobCategory.AMBIENT).sized(0.2f,0.2f).build("cockroach"));
     public static final RegistryObject<Item> OOTHECA_ITEM = ITEMS.register("ootheca", () -> new OothecaItem(new Item.Properties()));
 
-    public static final RegistryObject<CreativeModeTab> EXAMPLE_TAB = CREATIVE_MODE_TABS.register("example_tab", () -> CreativeModeTab.builder().withTabsBefore(CreativeModeTabs.COMBAT).icon(() -> OOTHECA_ITEM.get().getDefaultInstance()).displayItems((parameters, output) -> {
+    public static final RegistryObject<CreativeModeTab> DISGUSTING_TAB = CREATIVE_MODE_TABS.register("disgusting", () -> CreativeModeTab.builder().withTabsBefore(CreativeModeTabs.COMBAT).icon(() -> OOTHECA_ITEM.get().getDefaultInstance()).displayItems((parameters, output) -> {
         output.accept(OOTHECA_ITEM.get());
         output.accept(COCKROACH_SUMMON_ITEM.get());
     }).build());
