@@ -4,11 +4,11 @@
 
 ***
 
-`This mod adds cockroach into Minecraft.`
-`Now support only Forge 1.20.1`
+This mod adds cockroach into Minecraft.  
+Now support only `Forge 1.20.1`
 
 ***
 
-#Contact
+# Contact
 
-'If you have some issue about this mod, please tell me via X([code_w_me](https://x.com/code_w_me))'
+If you have some issue about this mod, please tell me via X([code_w_me](https://x.com/code_w_me))
