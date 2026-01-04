@@ -4,8 +4,8 @@
 
 ***
 
-'This mod adds cockroach into Minecraft.'
-'Now support only Forge 1.20.1'
+`This mod adds cockroach into Minecraft.`
+`Now support only Forge 1.20.1`
 
 ***
 
