@@ -1,8 +1,7 @@
 ![Disgusting](disgusting_logo.png)
 
-```diff
 -**this mod is beta now!! I take no responsibility.**
-```
+
 ***
 
 This mod adds cockroach into Minecraft.  
