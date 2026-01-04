@@ -1,8 +1,10 @@
 ![Disgusting](disgusting_logo.png)
 
-<font color="Red">**this mod is beta now!! I take no responsibility.**</font>
+'''diff
+-**this mod is beta now!! I take no responsibility.**
+'''
 
 ***
 
-This mod adds cockroach into Minecraft.
-Now support only Forge 1.20.1
+'This mod adds cockroach into Minecraft.'
+'Now support only Forge 1.20.1'
