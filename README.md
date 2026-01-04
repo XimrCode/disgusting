@@ -1,6 +1,6 @@
 ![Disgusting](disgusting_logo.png)
 
--**this mod is beta now!! I take no responsibility.**
+[!WARNING]**this mod is beta now!! I take no responsibility.**
 
 ***
 
